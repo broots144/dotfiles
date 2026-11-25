@@ -9,6 +9,8 @@ tap "knative/client"
 tap "broots144/tap"
 
 # CLI tools
+brew "qemu"
+brew "xorriso"
 brew "libhdhomerun"
 brew "stripe/stripe-cli/stripe"
 brew "broots144/tap/audiobook-fetch"
