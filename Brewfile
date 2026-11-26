@@ -9,6 +9,7 @@ tap "knative/client"
 tap "broots144/tap"
 
 # CLI tools
+brew "lego"
 brew "qemu"
 brew "xorriso"
 brew "libhdhomerun"
