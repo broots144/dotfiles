@@ -117,6 +117,7 @@ brew "k9s"
 brew "ansible"
 
 # Casks
+cask "jellyfin-media-player"
 cask "utm"
 cask "zoom"
 cask "plex"
