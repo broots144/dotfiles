@@ -119,7 +119,6 @@ brew "ansible"
 
 # Casks
 cask "moonfin"
-cask "jellyfin-media-player"
 cask "utm"
 cask "zoom"
 cask "plex"
