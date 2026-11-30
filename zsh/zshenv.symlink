@@ -5,3 +5,10 @@ if [[ -n $SSH_CONNECTION && -z $SSH_AUTH_SOCK ]]; then
   for _s in /private/var/run/com.apple.launchd.*/Listeners(N=); do export SSH_AUTH_SOCK=$_s; break; done
   unset _s
 fi
+
+# `ssh n0 'command'` starts a shell that is neither login nor interactive, so .zprofile (brew
+# shellenv) is never read and Homebrew is missing. Appended, not prepended, and only over SSH: the
+# system's own python3, git and bash keep winning for scripts that already run this way.
+if [[ -n $SSH_CONNECTION && -x /opt/homebrew/bin/brew && ":$PATH:" != *":/opt/homebrew/bin:"* ]]; then
+  export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin"
+fi
