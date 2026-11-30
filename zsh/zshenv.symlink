@@ -7,8 +7,12 @@ if [[ -n $SSH_CONNECTION && -z $SSH_AUTH_SOCK ]]; then
 fi
 
 # `ssh n0 'command'` starts a shell that is neither login nor interactive, so .zprofile (brew
-# shellenv) is never read and Homebrew is missing. Appended, not prepended, and only over SSH: the
-# system's own python3, git and bash keep winning for scripts that already run this way.
-if [[ -n $SSH_CONNECTION && -x /opt/homebrew/bin/brew && ":$PATH:" != *":/opt/homebrew/bin:"* ]]; then
-  export PATH="$PATH:/opt/homebrew/bin:/opt/homebrew/sbin"
+# shellenv) is never read. Homebrew goes first, as in a terminal (D-023): lab scripts need its
+# python3, and Apple's 3.9 failed sublevel's UniFi plan (2026-11-30). A nested shell whose PATH
+# already has Homebrew before /usr/bin (a virtualenv, say) keeps its order.
+if [[ -n $SSH_CONNECTION && -x /opt/homebrew/bin/brew ]]; then
+  if (( ! ${path[(I)/opt/homebrew/bin]} || ${path[(i)/opt/homebrew/bin]} > ${path[(i)/usr/bin]} )); then
+    path=(/opt/homebrew/bin /opt/homebrew/sbin ${path:#/opt/homebrew/(bin|sbin)})
+    export PATH
+  fi
 fi
