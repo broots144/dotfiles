@@ -67,6 +67,11 @@ defaults, and so on. Tweak this script, and occasionally run `dot` from
 time to time to keep your environment fresh and up-to-date. You can find
 this script in `bin/`.
 
+### wallpaper and screensaver
+
+On a new Mac, after `dot` and `gh auth login`, run `w144-setup` once. It sets up the wallpaper
+and screensaver from a private repo, so it only works for this repo's owner. `dot` never runs it.
+
 ## bugs
 
 I want this to work for everyone; that means when you clone it down it should
