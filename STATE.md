@@ -1,6 +1,8 @@
 # Current Build State
 
-Last updated: 2026-11-30 by Claude (zsh/zshenv: Homebrew comes first on PATH in SSH commands, D-023; earlier today it was appended, and Apple's python3 3.9 broke a sublevel plan; test/zshenv-path.sh).
+Last updated: 2026-12-01 by Claude (bin/w144-setup, P10, D-024: wallpaper and screensaver command for a new Mac).
+
+Previous: 2026-11-30 by Claude (zsh/zshenv: Homebrew comes first on PATH in SSH commands, D-023; earlier today it was appended, and Apple's python3 3.9 broke a sublevel plan; test/zshenv-path.sh).
 
 Previous: 2026-11-30 by Claude (zsh/zshenv: Homebrew is appended to PATH for SSH commands, so `ssh n0 'just ...'` works; before, only login shells had it).
 
@@ -17,6 +19,7 @@ Previous: 2026-11-11 (brew-apply forgets a removed App Store entry once the app 
 - [x] P6 Repo-state pattern (PR #8)
 - [x] P8 herdr on n0 (plan docs/plans/P8-herdr.md, D-010, D-011, PR #24)
 - [x] P9 Brewfile mirrors both Macs, both ways (plan docs/plans/P9-brew-mirror.md, D-022, PRs #38, #39)
+- [~] P10 Wallpaper and screensaver command (plan docs/plans/P10-w144-setup.md, D-024): needs workshop144/w144-saver PR #2 merged, then a run on a new Mac
 
 ## What is true now
 
