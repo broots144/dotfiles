@@ -1,0 +1,33 @@
+#!/bin/bash
+#
+# Wallpaper and screensaver for this Mac, from the private workshop144/w144-saver repo.
+# Run by hand, once per Mac, after `gh auth login`. Safe to run again. Nothing runs it
+# unattended, so a wallpaper picked by hand later stays.
+set -euo pipefail
+
+repo="workshop144/w144-saver"
+dir="${W144_DIR:-$HOME/dev/workshop144/w144-saver}"
+stop() { echo "w144-setup: $*" >&2; exit 1; }
+
+for c in git gh just swiftc; do
+  command -v "$c" >/dev/null 2>&1 || stop "$c is missing (run dot first; swiftc comes from xcode-select --install)"
+done
+gh auth status --hostname github.com >/dev/null 2>&1 || stop "sign in to GitHub first: gh auth login"
+
+if [ ! -e "$dir" ]; then
+  mkdir -p "$(dirname "$dir")"
+  gh repo clone "$repo" "$dir" || stop "could not clone $repo"
+fi
+
+# What follows runs code from the clone, so it has to be that repo's main and nothing else.
+case "$(git -C "$dir" config --get remote.origin.url || true)" in
+  "https://github.com/$repo"|"https://github.com/$repo.git"|"git@github.com:$repo.git") ;;
+  *) stop "$dir is not a clone of $repo" ;;
+esac
+[ "$(git -C "$dir" symbolic-ref --short -q HEAD || true)" = main ] || stop "$dir is not on main"
+dirty="$(git -C "$dir" status --porcelain)" || stop "cannot read the state of $dir"
+[ -z "$dirty" ] || stop "$dir has uncommitted changes"
+git -C "$dir" pull -q --ff-only || stop "could not update $dir"
+
+cd "$dir"
+exec just setup
