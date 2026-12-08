@@ -29,7 +29,7 @@
 #
 # Run by macos/com.broots.dev-icloud-backup.plist; by hand: dev-icloud-backup [-n]
 # Exit: 0 ok, 3 no age key, 4 secret archive failed, 5 a git bundle failed, 6 source implausible.
-# Watched by the Uptime Kuma push monitor dev-icloud-backup (sublevel ADR-143): up after a run
+# Watched by the Uptime Kuma push monitor dev-icloud-backup (sublevel ADR-144): up after a run
 # that ends with exit 0, down otherwise (finish, or the EXIT trap for a run that never reached
 # it). The push goes through the host's kuma-push helper, which holds the token; a host without
 # it (book) pushes nothing, and neither does a dry run.
