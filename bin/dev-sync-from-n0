@@ -105,7 +105,7 @@ mkdir -p "$state" "$dev"
 lock="$state/lock.pid"
 if ! ln -s "$$" "$lock" 2>/dev/null; then
   pid=$(readlink "$lock" 2>/dev/null || true)
-  if [[ -n "$pid" ]] && ps -p "$pid" -o command= 2>/dev/null | grep -q dev-sync-from-n0; then
+  if [[ -n "$pid" ]] && grep -q dev-sync-from-n0 < <(ps -p "$pid" -o command= 2>/dev/null); then
     say "another run (pid $pid) is active; skipped"; exit 0
   fi
   # Remove the stale lock only if it still names the pid read above: another run that took it
@@ -119,7 +119,7 @@ trap '[[ "$(readlink "$lock" 2>/dev/null || true)" == "$$" ]] && rm -f "$lock"' 
 # clone) keeps it, and this run skips.
 if [[ -d "$state/lock" ]]; then
   pid=$(cat "$state/lock/pid" 2>/dev/null || true)
-  if [[ -n "$pid" ]] && ps -p "$pid" -o command= 2>/dev/null | grep -q dev-sync-from-n0; then
+  if [[ -n "$pid" ]] && grep -q dev-sync-from-n0 < <(ps -p "$pid" -o command= 2>/dev/null); then
     say "a run of the previous version (pid $pid) is active; skipped"; exit 0
   fi
   rm -rf "$state/lock"

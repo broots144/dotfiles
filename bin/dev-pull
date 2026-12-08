@@ -128,7 +128,7 @@ wip_ref="refs/wip/$me"
 # DEV_PULL_OWN_RE and DEV_PULL_GITLEAKS exist for test/dev-pull.sh (local upstreams, stub scanner).
 own_re="${DEV_PULL_OWN_RE:-^(git@github\.com:|https://github\.com/)(broots144|workshop144)/}"
 gitleaks="${DEV_PULL_GITLEAKS:-gitleaks}"
-own_repo() { "${git_q[@]}" -C "$1" remote get-url origin 2>/dev/null | grep -qE "$own_re"; }
+own_repo() { grep -qE "$own_re" < <("${git_q[@]}" -C "$1" remote get-url origin 2>/dev/null); }
 # Snapshots go only to private repos: anyone can read refs/wip/* on a public one, and gitleaks
 # does not catch personal data or drafts. Visibility comes from the GitHub API, cached for the
 # day; unknown (no gh, offline, API error) counts as public. The push itself asks again without
@@ -207,7 +207,7 @@ wip_clear() {  # <repo>: the checkout is clean again; the snapshot ref says othe
   return 0
 }
 # Make the other host's snapshots fetchable (`git fetch origin` brings refs/wip/*).
-wip_fetchspec() { local g=("${git_q[@]}" -C "$1"); "${g[@]}" config --get-all remote.origin.fetch | grep -qx '+refs/wip/\*:refs/wip/\*' || "${g[@]}" config --add remote.origin.fetch '+refs/wip/*:refs/wip/*'; }
+wip_fetchspec() { local g=("${git_q[@]}" -C "$1"); grep -qx '+refs/wip/\*:refs/wip/\*' < <("${g[@]}" config --get-all remote.origin.fetch) || "${g[@]}" config --add remote.origin.fetch '+refs/wip/*:refs/wip/*'; }
 # Untracked files that the incoming commits add with the same content are copies of what git is
 # about to write (a private file rsynced from n0 before n0 committed it): drop them so the
 # fast-forward goes through. A file that differs is left alone, and git refuses the merge.
@@ -250,7 +250,7 @@ while IFS= read -r r; do
   if ! "${g[@]}" remote get-url origin >/dev/null 2>&1; then
     note "$r" no-origin; n_noorig=$((n_noorig + 1)); continue
   fi
-  if ! "${g[@]}" remote get-url origin 2>/dev/null | grep -qE "$origin_re"; then
+  if ! grep -qE "$origin_re" < <("${g[@]}" remote get-url origin 2>/dev/null); then
     note "$r" foreign; n_skip=$((n_skip + 1)); problems+=("origin not on GitHub or trusted-origins, skipped: $r"); continue
   fi
   if bad=$(local_config_unsafe "$dev/$r"); then
