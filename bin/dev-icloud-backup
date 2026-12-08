@@ -103,7 +103,7 @@ tar_archive() {  # <list> <out>
   (( rc_a == 0 )) || return 1
   (( rc_t == 0 )) && return 0
   (( rc_t == 1 )) || { head -5 "$work/tar.err" >&2; return 1; }
-  if grep -v -e ': Cannot stat: No such file or directory$' -e '^tar: Error exit delayed from previous errors\.$' "$work/tar.err" | grep -q .; then
+  if grep -q . < <(grep -v -e ': Cannot stat: No such file or directory$' -e '^tar: Error exit delayed from previous errors\.$' "$work/tar.err"); then
     head -5 "$work/tar.err" >&2; return 1
   fi
   vanished=$(grep -c ': Cannot stat: No such file or directory$' "$work/tar.err" || true)

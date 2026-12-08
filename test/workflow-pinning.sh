@@ -11,7 +11,7 @@ while IFS= read -r u; do
   [[ -z "$u" || "$u" == ./* ]] && continue
   [[ "$u" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+@[0-9a-f]{40}$ ]] || { echo "FAIL: action not pinned to a full SHA: $u"; fail=1; }
 done <<< "$uses"
-grep -hE 'uses:.*@[0-9a-f]{40}' "$here"/.github/workflows/*.yml | grep -vqE '# v[0-9]' && { echo "FAIL: a SHA pin lacks its '# vX' comment"; fail=1; }
+grep -vqE '# v[0-9]' < <(grep -hE 'uses:.*@[0-9a-f]{40}' "$here"/.github/workflows/*.yml) && { echo "FAIL: a SHA pin lacks its '# vX' comment"; fail=1; }
 dep="$here/.github/dependabot.yml"
 [[ -f "$dep" ]] || { echo "FAIL: no .github/dependabot.yml"; fail=1; }
 grep -qE '^[[:space:]]*-[[:space:]]*package-ecosystem:[[:space:]]*"?github-actions"?' "$dep" 2>/dev/null || { echo "FAIL: dependabot does not watch github-actions"; fail=1; }

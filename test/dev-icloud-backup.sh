@@ -43,7 +43,7 @@ done
 grep -rq MARKER_IN_HISTORY "$root" 2>/dev/null && { echo "FAIL: git history readable in plaintext"; fail=1; }
 grep -qxF app/.git/config <<<"$listed" || { echo "FAIL: .git/config not archived"; fail=1; }
 age -d -i "$keys" "$root/git/app.bundle.age" > "$t/app.bundle"
-git clone -q "$t/app.bundle" "$t/restored" 2>/dev/null && git -C "$t/restored" show HEAD~1:leaked.txt | grep -q MARKER_IN_HISTORY \
+git clone -q "$t/app.bundle" "$t/restored" 2>/dev/null && grep -q MARKER_IN_HISTORY < <(git -C "$t/restored" show HEAD~1:leaked.txt) \
   || { echo "FAIL: git history not restorable from the encrypted bundle"; fail=1; }
 ls "$root"/secrets-history/dev-secrets-*.tar.age >/dev/null 2>&1 || { echo "FAIL: no archive generation kept"; fail=1; }
 

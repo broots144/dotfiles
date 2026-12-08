@@ -82,8 +82,8 @@ mkdir "$t/dots/bin"; touch "$t/dots/Brewfile"; cp "$here/bin/dot" "$t/dots/bin/d
   echo secret > .env.new; echo changed >> bin/dot
   printf '#!/bin/sh\nfor a; do case "$a" in --file=*) touch "${a#--file=}";; esac; done\nexit 0\n' > "$t/bin/brew"; chmod +x "$t/bin/brew"
   PATH="$t/bin:$PATH" sh bin/dot -p >/dev/null 2>&1 || true )
-git -C "$t/up.git" ls-tree -r --name-only master | grep -qx .env.new && { echo "FAIL: dot -p pushed an untracked file"; fail=1; }
-git -C "$t/up.git" log -1 --format=%s master | grep -qx "Auto sync and push" || { echo "FAIL: dot -p did not push tracked changes"; fail=1; }
+grep -qx .env.new < <(git -C "$t/up.git" ls-tree -r --name-only master) && { echo "FAIL: dot -p pushed an untracked file"; fail=1; }
+grep -qx "Auto sync and push" < <(git -C "$t/up.git" log -1 --format=%s master) || { echo "FAIL: dot -p did not push tracked changes"; fail=1; }
 
 # dot -p: a live *.symlink config change (what `git config --global` writes) is not published
 # unattended, and credential-shaped additions stop the run.
@@ -91,10 +91,10 @@ git -C "$t/up.git" log -1 --format=%s master | grep -qx "Auto sync and push" || 
   git commit -qm cfg >/dev/null 2>&1; git push -q >/dev/null 2>&1
   printf '[http]\n  extraheader = X\n' >> gitconfig.symlink; echo more >> bin/dot
   PATH="$t/bin:$PATH" sh bin/dot -p >/dev/null 2>&1 </dev/null || true )
-git -C "$t/up.git" show master:gitconfig.symlink | grep -q extraheader && { echo "FAIL: dot -p published a live config change"; fail=1; }
+grep -q extraheader < <(git -C "$t/up.git" show master:gitconfig.symlink) && { echo "FAIL: dot -p published a live config change"; fail=1; }
 ( cd "$t/dots"; git checkout -q -- gitconfig.symlink; echo 'url = https://u:tok@example.invalid' >> bin/dot
   PATH="$t/bin:$PATH" sh bin/dot -p >/dev/null 2>&1 </dev/null || true )
-git -C "$t/up.git" show master:bin/dot | grep -q 'u:tok@' && { echo "FAIL: dot -p published a credential-shaped line"; fail=1; }
+grep -q 'u:tok@' < <(git -C "$t/up.git" show master:bin/dot) && { echo "FAIL: dot -p published a credential-shaped line"; fail=1; }
 
 # dev-pull (launchd, every 20 min, every checkout under ~/dev): repo-local config must not run
 # a command through the transport (uploadpack on a local upstream, ext::), hooks on the merge,
