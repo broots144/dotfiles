@@ -26,8 +26,12 @@ g init -q
 printf 'MARKER_IN_HISTORY\n' > "$HOME/dev/app/leaked.txt"
 g add README.md .gitignore leaked.txt; g commit -qm init; g rm -q leaked.txt; g commit -qm rm
 
+# A stand-in for n0's kuma-push helper (sublevel ADR-143): records what would be pushed.
+kp="$HOME/Library/Application Support/kuma-push"; mkdir -p "$kp"
+printf '#!/bin/bash\necho "$*" >> "%s/pushes"\n' "$t" > "$kp/kuma-push"; chmod +x "$kp/kuma-push"
 "$here/bin/dev-icloud-backup" >/dev/null
 root="$(echo "$icloud"/Backups/*)"
+pushed() { tail -1 "$t/pushes" 2>/dev/null; }
 listed="$(age -d -i "$keys" "$root/dev-secrets.tar.age" | tar -tf -)"
 
 fail=0
@@ -46,6 +50,9 @@ age -d -i "$keys" "$root/git/app.bundle.age" > "$t/app.bundle"
 git clone -q "$t/app.bundle" "$t/restored" 2>/dev/null && grep -q MARKER_IN_HISTORY < <(git -C "$t/restored" show HEAD~1:leaked.txt) \
   || { echo "FAIL: git history not restorable from the encrypted bundle"; fail=1; }
 ls "$root"/secrets-history/dev-secrets-*.tar.age >/dev/null 2>&1 || { echo "FAIL: no archive generation kept"; fail=1; }
+[[ "$(pushed)" == "dev-icloud-backup up OK in "* ]] || { echo "FAIL: a clean run pushed '$(pushed)', want up"; fail=1; }
+: > "$t/pushes"; "$here/bin/dev-icloud-backup" -n >/dev/null 2>&1 || true
+[[ ! -s "$t/pushes" ]] || { echo "FAIL: a dry run pushed '$(pushed)'"; fail=1; }
 
 # An emptied ~/dev must not wipe the mirror or replace the archive.
 before="$(shasum "$root/dev-secrets.tar.age")"
@@ -59,6 +66,7 @@ rm -rf "${HOME:?}/dev"; mv "$t/dev.away" "$HOME/dev"; mv "$keys" "$t/keys.away"
 "$here/bin/dev-icloud-backup" >/dev/null 2>&1 && rc=0 || rc=$?
 [[ $rc == 3 ]] || { echo "FAIL: no age key exited $rc, want 3"; fail=1; }
 grep -q '"exit":3' "$root/LAST_RUN.json" || { echo "FAIL: no age key, LAST_RUN.json not written"; fail=1; }
+[[ "$(pushed)" == "dev-icloud-backup down exit 3" ]] || { echo "FAIL: exit 3 pushed '$(pushed)', want down"; fail=1; }
 mv "$t/keys.away" "$keys"; mv "$HOME/dev" "$t/dev.away"
 "$here/bin/dev-icloud-backup" >/dev/null 2>&1 && rc=0 || rc=$?
 [[ $rc == 6 ]] || { echo "FAIL: missing ~/dev exited $rc, want 6"; fail=1; }

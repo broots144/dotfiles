@@ -29,8 +29,23 @@
 #
 # Run by macos/com.broots.dev-icloud-backup.plist; by hand: dev-icloud-backup [-n]
 # Exit: 0 ok, 3 no age key, 4 secret archive failed, 5 a git bundle failed, 6 source implausible.
+# Watched by the Uptime Kuma push monitor dev-icloud-backup (sublevel ADR-143): up after a run
+# that ends with exit 0, down otherwise (finish, or the EXIT trap for a run that never reached
+# it). The push goes through the host's kuma-push helper, which holds the token; a host without
+# it (book) pushes nothing, and neither does a dry run.
 
 set -euo pipefail
+
+kuma_push="$HOME/Library/Application Support/kuma-push/kuma-push"
+is_dry=0; [[ "${1:-}" == "-n" ]] && is_dry=1
+kuma() { if (( ! is_dry )) && [[ -x "$kuma_push" ]]; then "$kuma_push" dev-icloud-backup "$@" || true; fi; }
+reported=0
+work=""
+on_exit() {
+  [[ -n "$work" ]] && rm -rf "$work"
+  (( reported )) || kuma down "aborted before the end, see the dev-icloud-backup log"
+}
+trap on_exit EXIT
 
 src="$HOME/dev/"
 icloud="$HOME/Library/Mobile Documents/com~apple~CloudDocs"
@@ -39,6 +54,7 @@ dst="$root/dev/"
 
 if [[ ! -d "$icloud" ]]; then
   echo "$(date -u +%FT%TZ) iCloud Drive not found at $icloud; nothing copied" >&2
+  kuma down "iCloud Drive not found, nothing copied"; reported=1
   exit 1
 fi
 mkdir -p "$dst"
@@ -58,6 +74,8 @@ finish() {
       || echo "$(date -u +%FT%TZ) could not write $root/LAST_RUN.json" >&2
   fi
   echo "$(date -u +%FT%TZ) dev-icloud-backup exit=$status in $(( $(date +%s) - start ))s"
+  if (( status == 0 )); then kuma up "OK in $(( $(date +%s) - start ))s"; else kuma down "exit $status"; fi
+  reported=1
   exit "$status"
 }
 
@@ -75,7 +93,6 @@ fi
 # bin/dev-sync-from-n0 so both copies of ~/dev carry the same set.
 . "${ZSH:-$HOME/.dotfiles}/lib/dev-tree.sh"
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
 if ! dev_tree_lists "$src" "$work"; then
   echo "$(date -u +%FT%TZ) scan of $src failed; refusing to mirror or archive" >&2
   status=6
