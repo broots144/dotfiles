@@ -1,6 +1,8 @@
 # Current Build State
 
-Last updated: 2026-12-01 by Claude (P10 merged, PR #46: bin/w144-setup, the wallpaper and screensaver command for a new Mac, D-024).
+Last updated: 2026-12-08 by Claude (`bin/dev-icloud-backup` pushes its result to the Uptime Kuma push monitor `dev-icloud-backup` through the host's kuma-push helper, sublevel ADR-144: up after exit 0, down with the exit code or "aborted" otherwise; no helper (book) or a dry run pushes nothing; `test/dev-icloud-backup.sh` covers up, down and dry run. Before it, PR #48: shellcheck 0.12 SC2337 fixed at all 17 sites).
+
+Previous: 2026-12-01 by Claude (P10 merged, PR #46: bin/w144-setup, the wallpaper and screensaver command for a new Mac, D-024).
 
 Previous: 2026-11-30 by Claude (zsh/zshenv: Homebrew comes first on PATH in SSH commands, D-023; earlier today it was appended, and Apple's python3 3.9 broke a sublevel plan; test/zshenv-path.sh).
 
