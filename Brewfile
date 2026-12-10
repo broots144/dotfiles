@@ -120,6 +120,7 @@ brew "k9s"
 brew "ansible"
 
 # Casks
+cask "obs"
 cask "moonfin"
 cask "utm"
 cask "zoom"
