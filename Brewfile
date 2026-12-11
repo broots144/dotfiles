@@ -9,6 +9,7 @@ tap "knative/client"
 tap "broots144/tap"
 
 # CLI tools
+brew "osslsigncode"
 brew "minisign"
 brew "blueutil"
 brew "lego"
