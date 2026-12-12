@@ -9,6 +9,8 @@ tap "knative/client"
 tap "broots144/tap"
 
 # CLI tools
+brew "gradle"
+brew "openjdk@17"
 brew "osslsigncode"
 brew "minisign"
 brew "blueutil"
