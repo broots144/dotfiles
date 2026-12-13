@@ -16,3 +16,5 @@ if [[ -n $SSH_CONNECTION && -x /opt/homebrew/bin/brew ]]; then
     export PATH
   fi
 fi
+
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"  # ssh one-liners never read .zshrc
