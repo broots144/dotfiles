@@ -9,6 +9,7 @@ tap "knative/client"
 tap "broots144/tap"
 
 # CLI tools
+brew "swiftlint"
 brew "gradle"
 brew "openjdk@17"
 brew "osslsigncode"
