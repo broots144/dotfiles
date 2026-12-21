@@ -28,7 +28,7 @@ If stuck, write a clear BLOCKED entry in STATE.md with exact next steps.
   matched against `HostName` (not `LocalHostName`).
 - Decisions go in docs/DECISIONS.md (append only, supersede, never rewrite). Phase plans go in
   docs/plans/ before building. No em or en dashes in the state files.
-- Commit messages: `topic: what changed` in the style of `git log`. Co-Authored-By trailers are fine.
+- Commit messages: `topic: what changed` in the style of `git log`. No AI credit lines.
 
 ## Commands
 

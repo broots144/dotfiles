@@ -184,7 +184,7 @@ Previous: 2026-11-11 (brew-apply forgets a removed App Store entry once the app 
 - Deployed by symlink: `~/.dotfiles -> ~/dev/dotfiles` on n0. `script/bootstrap` links `*.symlink`
   into `$HOME`; `bin/dot` runs installers and `macos/install-launchd.sh`.
 - LaunchAgents (`macos/*.plist`, host-gated by the `dotfiles-hosts` marker, matched on `HostName`
-  since 2619b3d):
+  since 458b61c):
   - n0: `dev-pull` (every 20 min), `dev-icloud-backup` (nightly), `brew-reconcile`.
   - book: `dev-sync-from-n0`, `brew-nightly` (23:45, sublevel ADR-088; failures fire On Fire
     `upgrade:brew-book`).
@@ -238,11 +238,11 @@ Previous: 2026-11-11 (brew-apply forgets a removed App Store entry once the app 
   alone if that ancestor is not evicted).
 - ~/dev sync: GitHub is the hub (sublevel ADR-071). `bin/dev-pull` fast-forwards clean checkouts,
   never resets; untracked files no longer block a fast-forward and a checkout stuck for a day fails
-  the run (dc1137d). `bin/dev-sync-from-n0` pulls repos plus private files to the laptop and renders
-  the sublevel ssh-config and Turing Pi kubeconfig (22c41f5); `bin/dev-push-to-n0` is the manual
+  the run (94ef7df). `bin/dev-sync-from-n0` pulls repos plus private files to the laptop and renders
+  the sublevel ssh-config and Turing Pi kubeconfig (266689a); `bin/dev-push-to-n0` is the manual
   reverse for private files.
 - zsh: projects in `~/dev`, sublevel SOPS env, `KUBECONFIG` points at the Turing Pi K3s cluster
-  (0f385fb); SSH sessions use the desktop ssh-agent.
+  (c00731b); SSH sessions use the desktop ssh-agent.
 - dev-pull WIP snapshots: files inside secret-named directories are excluded (`<name>/**`); a
   missing gitleaks withholds the push; the local record of a snapshot is dropped only once the
   remote ref is really gone. `DEV_PULL_OWN_RE` / `DEV_PULL_GITLEAKS` exist for the tests.
@@ -427,7 +427,7 @@ the job, `--remote` pin guard and hook re-patch, KeepAlive), #30/#31 (/code-revi
 fixes incl. no reload on every `dot`, setsid shim, hook WatchPaths agent, placeholder for the
 remote rule cache, config copied), #32 (run-10: immutable `~/.local/bin/herdr`, D-019).
 Rejected with evidence: the pane-socket keystroke lead (run-11 v01, Phase 5 verified).
-/code-review: `max` on 04f6017..master, 15 findings confirmed, all fixed in #30/#31.
+/code-review: `max` on 12a2531..master, 15 findings confirmed, all fixed in #30/#31.
 
 ### Earlier repo-wide review
 
