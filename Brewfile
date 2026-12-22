@@ -126,6 +126,7 @@ brew "k9s"
 brew "ansible"
 
 # Casks
+cask "element"
 cask "antigravity"
 cask "antigravity-cli"
 cask "obs"
