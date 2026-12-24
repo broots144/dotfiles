@@ -54,7 +54,6 @@ brew "yq"
 brew "pre-commit"
 brew "just"
 brew "ansible-lint"
-brew "netbird"
 brew "rust"
 brew "yt-dlp"
 brew "cloudflare-wrangler"
@@ -71,7 +70,6 @@ brew "fswatch"
 brew "wget"
 brew "python@3.12"
 brew "pipx"
-brew "ollama" if n0
 brew "ocrmypdf"
 brew "grok"
 brew "hf"
@@ -163,7 +161,6 @@ cask "raspberry-pi-imager"
 cask "maccy"
 cask "broots144/tap/claudeglance"
 cask "google-drive"
-cask "ollama-app" if n0
 cask "lm-studio" if n0
 cask "anythingllm" if n0
 cask "grok-build"

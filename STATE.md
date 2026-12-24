@@ -1,6 +1,8 @@
 # Current Build State
 
-Last updated: 2026-12-12 by Claude (zsh/zshenv exports `SOPS_AGE_KEY_FILE` (`~/.config/sops/age/keys.txt`), so `ssh n0 'sops ...'` one-liners find the age key; before, only shells that read .zshrc had it. The line had been in the n0 checkout uncommitted since 2026-12-03, where it blocked the Brewfile rebase in `script/brewfile-push`).
+Last updated: 2026-12-24 (Brewfile: `netbird`, `ollama` and `ollama-app` removed, operator's decision. Both Macs run NetBird.app, which NetBird updates by itself since 0.86.0, installed from NetBird's own package, not Homebrew; Ollama is gone from both).
+
+Previous: 2026-12-12 by Claude (zsh/zshenv exports `SOPS_AGE_KEY_FILE` (`~/.config/sops/age/keys.txt`), so `ssh n0 'sops ...'` one-liners find the age key; before, only shells that read .zshrc had it. The line had been in the n0 checkout uncommitted since 2026-12-03, where it blocked the Brewfile rebase in `script/brewfile-push`).
 
 Previous: 2026-12-08 by Claude (`bin/dev-icloud-backup` pushes its result to the Uptime Kuma push monitor `dev-icloud-backup` through the host's kuma-push helper, sublevel ADR-144: up after exit 0, down with the exit code or "aborted" otherwise; no helper (book) or a dry run pushes nothing; `test/dev-icloud-backup.sh` covers up, down and dry run. Before it, PR #48: shellcheck 0.12 SC2337 fixed at all 17 sites).
 
@@ -40,7 +42,7 @@ Previous: 2026-11-11 (brew-apply forgets a removed App Store entry once the app 
   - Removals: `brew uninstall` in an interactive shell drops the line. The other Mac keeps the
     package but does not list it again (snapshot in `~/.local/state/brew-apply/snapshot`).
     Nothing is ever uninstalled by a job.
-  - n0-only entries end in `if n0` (18 on 2026-11-11: ollama, ollama-app, lm-studio,
+  - n0-only entries end in `if n0` (18 on 2026-11-11, 16 since 2026-12-24 without ollama and ollama-app: lm-studio,
     anythingllm, orcaslicer, creality-print, qfinder-pro, caddy, handbrake-app, transmission,
     flutter, android-commandlinetools, cocoapods, xcodegen, and the App Store apps HDHomeRun,
     Xcode, GarageBand, iMovie). A new install on n0 is mirrored to book unless the suffix is
