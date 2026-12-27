@@ -127,6 +127,7 @@ brew "k9s"
 brew "ansible"
 
 # Casks
+cask "telegram"
 cask "broots144/tap/mailbell"
 cask "element"
 cask "antigravity"
