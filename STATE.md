@@ -1,6 +1,8 @@
 # Current Build State
 
-Last updated: 2026-12-24 (git/gitconfig: GitHub and gist logins over HTTPS go through `gh auth git-credential`, on both Macs. The lines had been uncommitted on book, where they blocked the dotfiles pull).
+Last updated: 2026-12-28 by agent (`bin/brew-nightly` also patches the MacBook's colima VM, D-025; `test/brew-nightly.sh` covers success and failure).
+
+Previous: 2026-12-24 (git/gitconfig: GitHub and gist logins over HTTPS go through `gh auth git-credential`, on both Macs. The lines had been uncommitted on book, where they blocked the dotfiles pull).
 
 Previous: 2026-12-24 (Brewfile: `netbird`, `ollama` and `ollama-app` removed, operator's decision. Both Macs run NetBird.app, which NetBird updates by itself since 0.86.0, installed from NetBird's own package, not Homebrew; Ollama is gone from both).
 

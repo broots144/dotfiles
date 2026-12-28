@@ -52,6 +52,14 @@ ok grep -q '^onfire upgrade:brew-book firing warning .*exit 1; see' "$LOG"
 run BREW_FAIL=update
 ok [ "$rc" = 1 ]; ok bash -c '! grep -q "^brew upgrade" "$1"' _ "$LOG"
 
+# The colima VM is upgraded after brew; when that fails the run fails and fires.
+printf '#!/bin/sh\necho "colima-upgrade" >> "$LOG"\nexit "${VM_RC:-0}"\n' > "$SUBLEVEL_DIR/scripts/colima-upgrade.sh"
+chmod +x "$SUBLEVEL_DIR/scripts/colima-upgrade.sh"
+run
+ok [ "$rc" = 0 ]; ok grep -qx colima-upgrade "$LOG"
+run VM_RC=1
+ok [ "$rc" = 1 ]; ok grep -q '^onfire upgrade:brew-book firing warning' "$LOG"
+
 # No sublevel checkout: the run still works, no notification.
 run SUBLEVEL_DIR="$t/none"
 ok [ "$rc" = 0 ]; ok bash -c '! grep -q "^onfire" "$1"' _ "$LOG"
