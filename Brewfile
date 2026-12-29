@@ -9,6 +9,7 @@ tap "knative/client"
 tap "broots144/tap"
 
 # CLI tools
+brew "dotnet"
 brew "samzong/tap/recall"
 brew "samzong/tap/confer"
 brew "dotnet@10"
