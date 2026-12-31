@@ -128,6 +128,7 @@ brew "k9s"
 brew "ansible"
 
 # Casks
+cask "claude-duet"
 cask "telegram"
 cask "broots144/tap/mailbell"
 cask "element"
