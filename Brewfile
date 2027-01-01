@@ -186,6 +186,7 @@ cask "transmission" if n0
 cask "vlc"
 
 # Mac App Store
+mas "PowerWash Simulator", id: 6477445344
 mas "TestFlight", id: 899247664
 mas "Prime Video", id: 545519333
 mas "Developer", id: 640199958
